@@ -12,14 +12,26 @@ void matchDescriptors(std::vector<cv::KeyPoint> &kPtsSource, std::vector<cv::Key
     cv::Ptr<cv::DescriptorMatcher> matcher;
 
     if (matcherType.compare("MAT_BF") == 0)
+{
+    int normType;
+    if (descriptorType.compare("SIFT") == 0)
+        normType = cv::NORM_L2;
+    else
+        normType = cv::NORM_HAMMING;
+    matcher = cv::BFMatcher::create(normType, crossCheck);
+}
+else if (matcherType.compare("MAT_FLANN") == 0)
+{
+    if (descriptorType.compare("SIFT") == 0)
     {
-        int normType = cv::NORM_HAMMING;
-        matcher = cv::BFMatcher::create(normType, crossCheck);
+        matcher = cv::DescriptorMatcher::create(cv::DescriptorMatcher::FLANNBASED);
     }
-    else if (matcherType.compare("MAT_FLANN") == 0)
+    else
     {
-        // ...
+        matcher = cv::makePtr<cv::FlannBasedMatcher>(
+            cv::makePtr<cv::flann::LshIndexParams>(6, 12, 1));
     }
+}
 
     // perform matching task
     if (selectorType.compare("SEL_NN") == 0)
@@ -30,7 +42,16 @@ void matchDescriptors(std::vector<cv::KeyPoint> &kPtsSource, std::vector<cv::Key
     else if (selectorType.compare("SEL_KNN") == 0)
     { // k nearest neighbors (k=2)
 
-        // ...
+            vector<vector<cv::DMatch>> knnMatches;
+            matcher->knnMatch(descSource, descRef, knnMatches, 2);
+            double minDescDistRatio = 0.8;
+            for (auto it = knnMatches.begin(); it != knnMatches.end(); ++it)
+            {
+                if ((*it)[0].distance < minDescDistRatio * (*it)[1].distance)
+                {
+                       matches.push_back((*it)[0]);
+                }
+            }
     }
 }
 
