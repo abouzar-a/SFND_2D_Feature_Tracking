@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\abouz\Desktop\Udacity\Camera\SFND_2D_Feature_Tracking\build\CMakeFiles\da22b3317239e797350dab50428bdec8\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{1F58E130-9690-335A-8B6B-3C50D4AAF547}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
