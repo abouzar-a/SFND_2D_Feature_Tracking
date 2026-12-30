@@ -101,7 +101,16 @@ else
         cv::Rect vehicleRect(535, 180, 180, 150);
         if (bFocusOnVehicle)
         {
-            // ...
+            vector<cv::KeyPoint> filteredKeypoints;
+for (auto it = keypoints.begin(); it != keypoints.end(); ++it)
+{
+    if (vehicleRect.contains(it->pt))
+    {
+        filteredKeypoints.push_back(*it);
+    }
+}
+keypoints = filteredKeypoints;
+cout << "MP3: kept " << keypoints.size() << " keypoints on the preceding vehicle" << endl;
         }
 
         //// EOF STUDENT ASSIGNMENT
